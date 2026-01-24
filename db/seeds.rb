@@ -9,7 +9,7 @@ puts "Creating products..."
   product = Product.create!(
     name: Faker::Book.title,
     description: Faker::Lorem.paragraph,
-    completed: false
+    completed: Faker::Boolean.boolean
   )
 
   puts "Created product: #{product.name}"
