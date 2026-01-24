@@ -1,16 +1,46 @@
-<p style="color: green"><%= notice %></p>
+<% if notice.present? %>
+  <div class="mb-4 rounded bg-green-100 px-4 py-2 text-green-800">
+    <%= notice %>
+  </div>
+<% end %>
 
 <% content_for :title, "Products" %>
 
-<h1>Products</h1>
+<h1 class="mb-6 text-3xl font-bold text-gray-900">Products</h1>
 
-<div id="products">
+<!-- 🔽 FILTRY -->
+<div class="mb-6 flex gap-3">
+  <%= link_to "All",
+              products_path,
+              class: "rounded bg-gray-200 px-4 py-2 text-gray-800 hover:bg-gray-300" %>
+
+  <%= link_to "Completed",
+              products_path(filter: "completed"),
+              class: "rounded bg-green-200 px-4 py-2 text-green-800 hover:bg-green-300" %>
+
+  <%= link_to "Active",
+              products_path(filter: "active"),
+              class: "rounded bg-blue-200 px-4 py-2 text-blue-800 hover:bg-blue-300" %>
+</div>
+
+<!-- 📦 LISTA PRODUKTÓW -->
+<div id="products" class="space-y-4">
   <% @products.each do |product| %>
-    <%= render product %>
-    <p>
-      <%= link_to "Show this product", product %>
-    </p>
+    <div class="rounded border bg-white p-4 shadow-sm">
+      <%= render product %>
+
+      <div class="mt-2">
+        <%= link_to "Show",
+                    product,
+                    class: "text-sm text-blue-600 hover:underline" %>
+      </div>
+    </div>
   <% end %>
 </div>
 
-<%= link_to "New product", new_product_path %>
+<!-- ➕ NOWY -->
+<div class="mt-6">
+  <%= link_to "New product",
+              new_product_path,
+              class: "inline-block rounded bg-indigo-600 px-6 py-2 font-semibold text-white hover:bg-indigo-700" %>
+</div>
